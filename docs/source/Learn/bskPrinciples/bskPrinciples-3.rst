@@ -54,3 +54,23 @@ Note that here the two modules are added without setting a priority.  Thus, they
 If you want to undo any existing connection to a module input message ``someModule.xxxInMsg``, you need to use the ``.unsubscribe()`` method::
 
     someModule.xxxInMsg.unsubscribe()
+
+
+Find modules by message payload
+-------------------------------
+
+Use the **Search modules** box in the :ref:`module catalog <Folder_Documentation>`
+to find modules that mention a payload type. Open a result and check its module
+I/O table to see whether it produces or consumes that payload.
+
+For example, search for ``TAMSensorMsgPayload``. The :ref:`magnetometer` produces
+this payload through ``tamDataOutMsg``, and :ref:`tamComm` consumes it through
+``tamInMsg``. With instances named ``magnetometer_model`` and ``tam_comm``,
+you would connect the ports as follows:
+
+.. code-block:: python
+
+    tam_comm.tamInMsg.subscribeTo(magnetometer_model.tamDataOutMsg)
+
+Before connecting ports, check that the output provides the data the input
+expects, including the reference frame and units.
